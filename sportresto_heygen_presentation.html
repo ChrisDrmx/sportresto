@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sport Resto Group — Présentation Plateforme Web</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f5f0;
+    --red: #e8262a;
+    --gold: #d4a843;
+    --dark: #111318;
+    --card: #16191f;
+    --muted: #6b7280;
+    --green: #22c55e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--red);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-follower {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(232,38,42,0.5);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.3s ease;
+  }
+
+  /* SLIDE SYSTEM */
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 40px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .slide.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SLIDE 1 — INTRO */
+  .slide-intro {
+    background: var(--black);
+    flex-direction: column;
+    text-align: center;
+  }
+  .slide-intro::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(232,38,42,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .intro-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 24px;
+    font-weight: 600;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+  .intro-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 140px);
+    line-height: 0.9;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--white) 0%, rgba(245,245,240,0.5) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+  .intro-title span {
+    -webkit-text-fill-color: var(--red);
+  }
+  .intro-sub {
+    font-size: 18px;
+    color: rgba(245,245,240,0.6);
+    margin-top: 24px;
+    font-weight: 300;
+    max-width: 600px;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+  .intro-price-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(232,38,42,0.1);
+    border: 1px solid rgba(232,38,42,0.3);
+    border-radius: 100px;
+    padding: 12px 28px;
+    margin-top: 40px;
+    animation: fadeUp 1s ease 0.8s both;
+  }
+  .intro-price-badge .price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .intro-price-badge .label {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .scroll-indicator {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: bounce 2s infinite;
+    cursor: pointer;
+  }
+  .scroll-indicator span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .scroll-arrow {
+    width: 24px; height: 24px;
+    border-right: 2px solid var(--red);
+    border-bottom: 2px solid var(--red);
+    transform: rotate(45deg);
+  }
+
+  /* SLIDE 2 — VISION */
+  .slide-vision {
+    background: var(--dark);
+    gap: 80px;
+    flex-wrap: wrap;
+  }
+  .slide-vision::before {
+    content: '02';
+    position: absolute;
+    top: 40px; right: 60px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 180px;
+    color: rgba(255,255,255,0.02);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 80px);
+    line-height: 0.95;
+    letter-spacing: -0.5px;
+  }
+  .section-title em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .vision-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    max-width: 900px;
+    width: 100%;
+  }
+  .vision-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .vision-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232,38,42,0.3);
+  }
+  .vision-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--red), transparent);
+  }
+  .vision-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .vision-card h3 {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: var(--white);
+  }
+  .vision-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* SLIDE 3 — BUDGET */
+  .slide-budget {
+    background: var(--black);
+    flex-direction: column;
+    gap: 48px;
+  }
+  .slide-budget::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,168,67,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .budget-table {
+    width: 100%;
+    max-width: 800px;
+    border-collapse: collapse;
+  }
+  .budget-table th {
+    text-align: left;
+    padding: 12px 20px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .budget-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 15px;
+    transition: background 0.2s;
+  }
+  .budget-table tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+  .budget-table .poste { font-weight: 600; }
+  .budget-table .heures { color: var(--muted); }
+  .budget-table .total {
+    font-weight: 700;
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+  }
+
+  .budget-total-card {
+    background: linear-gradient(135deg, var(--red) 0%, #a01a1c 100%);
+    border-radius: 20px;
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 800px;
+    width: 100%;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .budget-total-card .label {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    font-weight: 600;
+  }
+  .budget-total-card .amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+  .budget-total-card .note {
+    font-size: 13px;
+    opacity: 0.7;
+    font-weight: 300;
+  }
+
+  /* SLIDE 4 — OPTIONS */
+  .slide-options {
+    background: var(--dark);
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    max-width: 900px;
+    width: 100%;
+  }
+  .option-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .option-card:hover {
+    background: rgba(212,168,67,0.05);
+    border-color: rgba(212,168,67,0.3);
+    transform: scale(1.02);
+  }
+  .option-name {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .option-desc {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .option-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--gold);
+    white-space: nowrap;
+    letter-spacing: 1px;
+  }
+
+  /* SLIDE 5 — PLANNING */
+  .slide-planning {
+    background: var(--black);
+    flex-direction: column;
+    gap: 48px;
+  }
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 32px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--red), rgba(232,38,42,0.1));
+  }
+  .timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 24px 0;
+    position: relative;
+  }
+  .timeline-dot {
+    width: 64px; height: 64px;
+    min-width: 64px;
+    background: var(--card);
+    border: 2px solid var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .timeline-content h3 {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .timeline-content .duration {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    line-height: 1.2;
+  }
+  .timeline-content p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  /* SLIDE 6 — CONDITIONS */
+  .slide-conditions {
+    background: var(--dark);
+    gap: 80px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+  .conditions-left { flex: 1; min-width: 280px; }
+  .conditions-right { flex: 1; min-width: 280px; }
+
+  .condition-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .condition-icon {
+    width: 40px; height: 40px;
+    min-width: 40px;
+    background: rgba(232,38,42,0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .condition-item h4 {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 3px;
+  }
+  .condition-item p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .deliverables-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .deliverable {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: var(--card);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid rgba(34,197,94,0.1);
+    transition: border-color 0.3s;
+  }
+  .deliverable:hover { border-color: rgba(34,197,94,0.3); }
+  .deliverable .check {
+    width: 24px; height: 24px;
+    background: rgba(34,197,94,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  /* SLIDE 7 — CTA */
+  .slide-cta {
+    background: var(--black);
+    flex-direction: column;
+    text-align: center;
+    min-height: 100vh;
+  }
+  .slide-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(232,38,42,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 110px);
+    line-height: 0.9;
+    max-width: 800px;
+    animation: pulse 3s ease infinite;
+  }
+  .cta-steps {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 48px 0;
+  }
+  .cta-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 16px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    min-width: 220px;
+    transition: all 0.3s;
+  }
+  .cta-step:hover {
+    border-color: var(--red);
+    transform: translateY(-2px);
+  }
+  .step-num {
+    width: 32px; height: 32px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .contact-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .contact-avatar {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--red), var(--gold));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .contact-info h3 { font-weight: 700; font-size: 16px; }
+  .contact-info p { color: var(--muted); font-size: 14px; }
+  .contact-info .phone {
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+  }
+
+  /* NAV DOTS */
+  .nav-dots {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+  }
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .nav-dot.active {
+    background: var(--red);
+    transform: scale(1.4);
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+    z-index: 200;
+    transition: width 0.1s ease;
+    width: 0%;
+  }
+
+  /* LOGO */
+  .logo {
+    position: fixed;
+    top: 28px; left: 36px;
+    z-index: 100;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+  }
+  .logo span { color: var(--red); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
+  }
+
+  .text-red { color: var(--red); }
+  .text-gold { color: var(--gold); }
+
+  /* SCRIPT HEYGEN PANEL */
+  .heygen-panel {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(10,10,10,0.95);
+    border-top: 1px solid rgba(232,38,42,0.3);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 150;
+    backdrop-filter: blur(12px);
+    font-size: 12px;
+    color: var(--muted);
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+  .heygen-panel.open { transform: translateY(0); }
+  .heygen-toggle {
+    position: fixed;
+    bottom: 20px; left: 24px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    z-index: 160;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .heygen-toggle:hover { background: #c01e21; transform: scale(1.05); }
+  .script-text {
+    flex: 1;
+    font-size: 13px;
+    color: var(--white);
+    line-height: 1.5;
+    font-style: italic;
+  }
+  .script-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--red);
+    white-space: nowrap;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="follower"></div>
+<div class="progress-bar" id="progressBar"></div>
+<div class="logo">SPORT<span>RESTO</span></div>
+
+<!-- NAV DOTS -->
+<nav class="nav-dots" id="navDots"></nav>
+
+<!-- SLIDE 1 — INTRO -->
+<section class="slide slide-intro" id="slide-0">
+  <div class="intro-eyebrow">Devis de Production • 2024</div>
+  <h1 class="intro-title">SPORT<br><span>RESTO</span><br>GROUP</h1>
+  <p class="intro-sub">Une plateforme web qui centralise vos établissements et génère des demandes d'événements qualifiées — 24h/24.</p>
+  <div class="intro-price-badge">
+    <span class="price">6 760 €</span>
+    <span class="label">HTVA · 5 semaines · 104h de production</span>
+  </div>
+  <div class="scroll-indicator" onclick="scrollToSlide(1)">
+    <span>Découvrir</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- SLIDE 2 — VISION -->
+<section class="slide slide-vision" id="slide-1">
+  <div>
+    <div class="section-label">Vision globale</div>
+    <h2 class="section-title">UNE<br>PLATEFORME<br><em>COMPLÈTE</em></h2>
+  </div>
+  <div class="vision-grid">
+    <div class="vision-card">
+      <span class="vision-icon">🏛️</span>
+      <h3>Site HUB Central</h3>
+      <p>sportresto.be — présentation du groupe, navigation vers les établissements, formulaire d'offre</p>
+    </div>
+    <div class="vision-card">
+      <span class="vision-icon">🍽️</span>
+      <h3>5 Sites Établissements</h3>
+      <p>lepesage.be, doncollabo.be, leclubhouse1180.be, sauvage1180.be, redgreen.be</p>
+    </div>
+    <div class="vision-card">
+      <span class="vision-icon">📋</span>
+      <h3>Système Événements</h3>
+      <p>Formulaires qualifiés, routage emails automatique, suivi pipeline Nouveau → Confirmé</p>
+    </div>
+    <div class="vision-card">
+      <span class="vision-icon">📊</span>
+      <h3>CRM Leads Simple</h3>
+      <p>Base de données clients, suivi des demandes, pipeline de conversion événementiel</p>
+    </div>
+    <div class="vision-card">
+      <span class="vision-icon">📧</span>
+      <h3>Architecture Email</h3>
+      <p>Boîtes info@ par établissement, notifications automatiques, routage intelligent</p>
+    </div>
+    <div class="vision-card">
+      <span class="vision-icon">⚡</span>
+      <h3>Tech Moderne</h3>
+      <p>Python & VC — performance, sécurité, responsive mobile, mise en ligne optimisée</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3 — BUDGET -->
+<section class="slide slide-budget" id="slide-2">
+  <div style="width:100%; max-width:800px;">
+    <div class="section-label">Budget détaillé</div>
+    <h2 class="section-title" style="margin-bottom:32px;">104H DE<br><em>PRODUCTION</em></h2>
+  </div>
+  <table class="budget-table">
+    <thead>
+      <tr>
+        <th>Prestation</th>
+        <th>Heures</th>
+        <th>Tarif</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="poste">🏗️ Architecture & Conception</td>
+        <td class="heures">10h</td>
+        <td>65 €/h</td>
+        <td class="total">650 €</td>
+      </tr>
+      <tr>
+        <td class="poste">🎨 Design UX & Wireframes</td>
+        <td class="heures">15h</td>
+        <td>65 €/h</td>
+        <td class="total">975 €</td>
+      </tr>
+      <tr>
+        <td class="poste">⚙️ Développement HUB</td>
+        <td class="heures">25h</td>
+        <td>65 €/h</td>
+        <td class="total">1 625 €</td>
+      </tr>
+      <tr>
+        <td class="poste">🏪 5 Sites Établissements</td>
+        <td class="heures">30h</td>
+        <td>65 €/h</td>
+        <td class="total">1 950 €</td>
+      </tr>
+      <tr>
+        <td class="poste">📩 Formulaires & Emails</td>
+        <td class="heures">8h</td>
+        <td>65 €/h</td>
+        <td class="total">520 €</td>
+      </tr>
+      <tr>
+        <td class="poste">📊 CRM Leads</td>
+        <td class="heures">8h</td>
+        <td>65 €/h</td>
+        <td class="total">520 €</td>
+      </tr>
+      <tr>
+        <td class="poste">🚀 Tests & Mise en ligne</td>
+        <td class="heures">8h</td>
+        <td>65 €/h</td>
+        <td class="total">520 €</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="budget-total-card">
+    <div>
+      <div class="label">Total Production</div>
+      <div class="amount">6 760 €</div>
+      <div class="note">Hors TVA · 65 €/heure · 104 heures</div>
+    </div>
+    <div style="font-size:48px;">✅</div>
+  </div>
+</section>
+
+<!-- SLIDE 4 — OPTIONS -->
+<section class="slide slide-options" id="slide-3">
+  <div>
+    <div class="section-label">Options & Évolutions</div>
+    <h2 class="section-title">ALLER<br><em>PLUS LOIN</em></h2>
+  </div>
+  <div class="options-grid">
+    <div class="option-card">
+      <div>
+        <div class="option-name">📅 Agenda Partagé</div>
+        <div class="option-desc">Système de réservation multi-établissements</div>
+      </div>
+      <div class="option-price">450 €</div>
+    </div>
+    <div class="option-card">
+      <div>
+        <div class="option-name">🎯 CRM Avancé</div>
+        <div class="option-desc">Gestion événements complète + reporting</div>
+      </div>
+      <div class="option-price">850 €</div>
+    </div>
+    <div class="option-card">
+      <div>
+        <div class="option-name">🤖 Email Auto</div>
+        <div class="option-desc">Séquences automatisées, relances intelligentes</div>
+      </div>
+      <div class="option-price">350 €</div>
+    </div>
+    <div class="option-card">
+      <div>
+        <div class="option-name">🔍 SEO Avancé</div>
+        <div class="option-desc">Référencement local optimisé par établissement</div>
+      </div>
+      <div class="option-price">750 €</div>
+    </div>
+    <div class="option-card">
+      <div>
+        <div class="option-name">🛠️ Maintenance</div>
+        <div class="option-desc">Support annuel, mises à jour, sécurité</div>
+      </div>
+      <div class="option-price">1 200 €</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5 — PLANNING -->
+<section class="slide slide-planning" id="slide-4">
+  <div>
+    <div class="section-label">Planning</div>
+    <h2 class="section-title">5 SEMAINES<br><em>CHRONO</em></h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot">🏗️</div>
+      <div class="timeline-content">
+        <h3>Phase 1 — Conception</h3>
+        <div class="duration">1 Semaine</div>
+        <p>Architecture HUB + satellites, arborescence complète, parcours utilisateur</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">🎨</div>
+      <div class="timeline-content">
+        <h3>Phase 2 — Design</h3>
+        <div class="duration">1 Semaine</div>
+        <p>Design HUB, templates établissements, wireframes, optimisation mobile</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">⚙️</div>
+      <div class="timeline-content">
+        <h3>Phase 3 — Développement</h3>
+        <div class="duration">2 Semaines</div>
+        <p>HUB + 5 établissements, formulaires, emails, CRM, pipeline événements</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">🚀</div>
+      <div class="timeline-content">
+        <h3>Phase 4 — Tests & Live</h3>
+        <div class="duration">1 Semaine</div>
+        <p>Responsive, sécurité, performances, mise en production</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6 — CONDITIONS & LIVRABLES -->
+<section class="slide slide-conditions" id="slide-5">
+  <div class="conditions-left">
+    <div class="section-label">Conditions</div>
+    <h2 class="section-title" style="margin-bottom:32px;">COMMENT<br><em>ÇA MARCHE</em></h2>
+    <div class="condition-item">
+      <div class="condition-icon">💰</div>
+      <div>
+        <h4>Acompte 30%</h4>
+        <p>2 028 € à la commande pour démarrer le projet sous 7 jours</p>
+      </div>
+    </div>
+    <div class="condition-item">
+      <div class="condition-icon">✅</div>
+      <div>
+        <h4>Solde à la livraison</h4>
+        <p>4 732 € à la livraison finale de la plateforme</p>
+      </div>
+    </div>
+    <div class="condition-item">
+      <div class="condition-icon">🔄</div>
+      <div>
+        <h4>2 cycles de validation</h4>
+        <p>Modifications incluses dans le périmètre</p>
+      </div>
+    </div>
+    <div class="condition-item">
+      <div class="condition-icon">📁</div>
+      <div>
+        <h4>Contenu client</h4>
+        <p>Photos et textes fournis par Sport Resto Group</p>
+      </div>
+    </div>
+  </div>
+  <div class="conditions-right">
+    <div class="section-label" style="margin-bottom:24px;">Livrables</div>
+    <div class="deliverables-list">
+      <div class="deliverable"><div class="check">✓</div>Plateforme Sport Resto opérationnelle</div>
+      <div class="deliverable"><div class="check">✓</div>5 sites établissements actifs</div>
+      <div class="deliverable"><div class="check">✓</div>Génération de demandes d'événements</div>
+      <div class="deliverable"><div class="check">✓</div>Architecture email structurée</div>
+      <div class="deliverable"><div class="check">✓</div>Base CRM fonctionnelle</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7 — CTA -->
+<section class="slide slide-cta" id="slide-6">
+  <h2 class="cta-title">ON DÉMARRE<br>QUAND <span class="text-red">VOUS</span><br>VOULEZ.</h2>
+  <div class="cta-steps">
+    <div class="cta-step"><div class="step-num">1</div>Validation du devis par email</div>
+    <div class="cta-step"><div class="step-num">2</div>Acompte 30% pour démarrage</div>
+    <div class="cta-step"><div class="step-num">3</div>Réunion de lancement</div>
+    <div class="cta-step"><div class="step-num">4</div>Projet lancé sous 7 jours</div>
+  </div>
+  <div class="contact-card">
+    <div class="contact-avatar">👋</div>
+    <div class="contact-info">
+      <h3>Chris Deramaix</h3>
+      <p>Développement Web & Production Digitale</p>
+      <div class="phone">+32 475 55 62 30</div>
+    </div>
+  </div>
+</section>
+
+<!-- HEYGEN SCRIPT BUTTON -->
+<button class="heygen-toggle" id="scriptToggle">📝 Script HeyGen</button>
+<div class="heygen-panel" id="heygenPanel">
+  <div class="script-label">🎤 Script Avatar</div>
+  <div class="script-text" id="scriptText">Cliquez sur une slide pour voir le script...</div>
+</div>
+
+<script>
+const scripts = [
+  "Bonjour ! Je suis ravi de vous présenter notre proposition pour Sport Resto Group. Nous avons conçu une plateforme web complète pour un investissement de 6 760 euros hors TVA — livrée en 5 semaines. Une plateforme qui travaille pour vous, 24 heures sur 24.",
+  "La vision est simple mais puissante : un site HUB central sur sportresto.be, connecté à 5 sites établissements individuels — Le Pesage, Don Collabo, Le Clubhouse, Sauvage et Red Green. Le tout relié par un système intelligent de demandes d'événements, d'emails automatiques et d'un CRM de suivi des leads.",
+  "Voici le détail complet des 104 heures de production. 10 heures d'architecture, 15 heures de design UX, 25 heures pour le HUB, 30 heures pour les 5 établissements, et 24 heures pour le système emails, CRM et la mise en production. Tarif unique : 65 euros de l'heure.",
+  "Pour aller encore plus loin, nous proposons des options évolutives : agenda partagé, CRM avancé événements, automatisation email, SEO local optimisé par établissement, et une maintenance annuelle pour la tranquillité d'esprit.",
+  "Le planning est structuré sur 5 semaines : une semaine de conception, une semaine de design, deux semaines de développement intensif, et une semaine de tests et mise en production. Début du projet sous 7 jours après validation.",
+  "Les conditions sont simples et transparentes : 30% d'acompte à la commande, solde à la livraison, 2 cycles de validation inclus. À la livraison : plateforme opérationnelle, 5 sites actifs, CRM fonctionnel, emails en place.",
+  "La prochaine étape ? Validez ce devis par email, versez l'acompte, et nous organisons une réunion de lancement. Votre projet démarre sous 7 jours. Je suis disponible au plus 32 475 55 62 30. Construisons ensemble une plateforme qui génère des événements pour vous."
+];
+
+const slides = document.querySelectorAll('.slide');
+const navDotsContainer = document.getElementById('navDots');
+const progressBar = document.getElementById('progressBar');
+const scriptText = document.getElementById('scriptText');
+const heygenPanel = document.getElementById('heygenPanel');
+const scriptToggle = document.getElementById('scriptToggle');
+
+// Create nav dots
+slides.forEach((_, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'nav-dot';
+  dot.onclick = () => scrollToSlide(i);
+  navDotsContainer.appendChild(dot);
+});
+
+function scrollToSlide(i) {
+  slides[i].scrollIntoView({ behavior: 'smooth' });
+}
+
+// Intersection Observer
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      const idx = Array.from(slides).indexOf(entry.target);
+      document.querySelectorAll('.nav-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+      scriptText.textContent = scripts[idx] || '';
+      const progress = ((idx + 1) / slides.length) * 100;
+      progressBar.style.width = progress + '%';
+    }
+  });
+}, { threshold: 0.4 });
+
+slides.forEach(s => observer.observe(s));
+
+// First slide visible on load
+setTimeout(() => slides[0].classList.add('visible'), 100);
+
+// Script toggle
+scriptToggle.onclick = () => {
+  heygenPanel.classList.toggle('open');
+  scriptToggle.textContent = heygenPanel.classList.contains('open') ? '✖ Fermer' : '📝 Script HeyGen';
+};
+
+// Cursor
+const cursor = document.getElementById('cursor');
+const follower = document.getElementById('follower');
+let mx = 0, my = 0, fx = 0, fy = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx - 6 + 'px'; cursor.style.top = my - 6 + 'px'; });
+function animateFollower() {
+  fx += (mx - fx) * 0.15;
+  fy += (my - fy) * 0.15;
+  follower.style.left = fx - 18 + 'px';
+  follower.style.top = fy - 18 + 'px';
+  requestAnimationFrame(animateFollower);
+}
+animateFollower();
+</script>
+</body>
+</html>
